@@ -1,0 +1,6 @@
+@AutoInsight.DashboardAPI_HostAddress = http://localhost:5124
+
+GET {{AutoInsight.DashboardAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
