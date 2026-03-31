@@ -21,11 +21,14 @@ builder.Services.AddSwaggerGen(c =>
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "AutoInsight API", Version = "v1" });
 });
 
+builder.Services.AddHealthChecks();
+
 var app = builder.Build();
 
 app.UseCors("AllowFrontend");
 app.UseSwagger();
 app.UseSwaggerUI();
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();
